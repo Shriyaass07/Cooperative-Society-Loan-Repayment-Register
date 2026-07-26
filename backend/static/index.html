@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repayment Register — Cooperative Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-mark">RR</div>
+  <div class="topbar-text">
+    <h1>Repayment Register</h1>
+    <p>Cooperative Society &middot; Loan Ledger</p>
+  </div>
+  <button id="newEntryBtn" class="btn btn-primary topbar-btn">+ New Entry</button>
+</header>
+
+<main class="wrap">
+
+  <!-- Summary strip -->
+  <section id="summaryStrip" class="summary-strip" aria-live="polite"></section>
+
+  <!-- Controls -->
+  <section class="controls">
+    <input id="searchInput" type="text" placeholder="Search by member name or member ID…" autocomplete="off">
+    <select id="statusFilter">
+      <option value="all">All statuses</option>
+      <option value="Active">Active</option>
+      <option value="Overdue">Overdue</option>
+      <option value="Closed">Closed</option>
+    </select>
+  </section>
+
+  <!-- States -->
+  <div id="loadingState" class="state-panel" hidden>
+    <div class="spinner"></div>
+    <p>Loading the register…</p>
+  </div>
+
+  <div id="errorState" class="state-panel state-error" hidden>
+    <p class="state-title">Something went wrong</p>
+    <p id="errorMessage" class="state-detail"></p>
+    <button id="retryBtn" class="btn btn-secondary">Try again</button>
+  </div>
+
+  <div id="emptyState" class="state-panel" hidden>
+    <p class="state-title">No records yet</p>
+    <p class="state-detail">Add the first repayment entry to start the register.</p>
+    <button id="emptyNewBtn" class="btn btn-primary">+ New Entry</button>
+  </div>
+
+  <div id="noResultsState" class="state-panel" hidden>
+    <p class="state-title">No matching records</p>
+    <p class="state-detail">Try a different name, member ID, or status filter.</p>
+    <button id="clearFiltersBtn" class="btn btn-secondary">Clear filters</button>
+  </div>
+
+  <!-- Table (desktop) / Cards (mobile) -->
+  <div id="tableWrap" class="table-wrap" hidden>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th class="num">Loan</th>
+          <th class="num">Repaid</th>
+          <th class="num">Balance</th>
+          <th>Due date</th>
+          <th class="num">Overdue</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- Add / Edit modal -->
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">New Entry</h2>
+      <button id="modalCloseBtn" class="icon-btn" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="recordForm" novalidate>
+      <input type="hidden" id="entryId">
+
+      <label>Member ID
+        <input type="text" id="memberId" placeholder="e.g. MEM-021" required>
+      </label>
+
+      <label>Member name
+        <input type="text" id="memberName" placeholder="Full name" required>
+      </label>
+
+      <div class="field-row">
+        <label>Loan amount (₹)
+          <input type="number" id="loanAmount" min="1" step="0.01" required>
+        </label>
+        <label>Repaid so far (₹)
+          <input type="number" id="repayment" min="0" step="0.01" required>
+        </label>
+      </div>
+
+      <label>Due date
+        <input type="date" id="dueDate" required>
+      </label>
+
+      <p id="formError" class="form-error" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save entry</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

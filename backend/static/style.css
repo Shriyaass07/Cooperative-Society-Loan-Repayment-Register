@@ -1,0 +1,259 @@
+/* ---------------------------------------------------------------------
+   Design tokens — "Cooperative Ledger"
+   Paper-toned register with a deep ledger green and an ochre stamp accent.
+   Serif for headings/titles (registry feel), Inter for UI text,
+   IBM Plex Mono for every figure so amounts always line up and read as data.
+   ------------------------------------------------------------------- */
+:root {
+  --paper: #F2F1E9;
+  --paper-raised: #FFFFFF;
+  --ink: #1E2A26;
+  --ink-soft: #5B655F;
+  --ledger-green: #1E4438;
+  --ledger-green-dark: #16332A;
+  --ochre: #B9791E;
+  --ochre-soft: #F2E3C6;
+  --overdue: #9C3B2C;
+  --overdue-soft: #F5DED8;
+  --closed-soft: #DCE7DE;
+  --line: #D8D5C7;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(30, 68, 56, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    linear-gradient(rgba(30,68,56,0.02) 1px, transparent 1px);
+  background-size: 100% 42px;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2 { font-family: 'Source Serif 4', Georgia, serif; margin: 0; }
+
+.num, .mono, td.num, th.num { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---------------- Topbar ---------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ledger-green);
+  color: #EFEDE0;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+.topbar-mark {
+  width: 40px; height: 40px;
+  border: 2px solid var(--ochre);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700;
+  color: var(--ochre);
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.topbar-text { flex: 1; min-width: 0; }
+.topbar-text h1 { font-size: 1.25rem; font-weight: 600; }
+.topbar-text p { margin: 2px 0 0; font-size: 0.8rem; color: #C9CFC7; }
+.topbar-btn { white-space: nowrap; }
+
+/* ---------------- Layout ---------------- */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+
+/* ---------------- Summary strip ---------------- */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.summary-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.summary-card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.summary-card .value { font-family: 'IBM Plex Mono', monospace; font-size: 1.3rem; font-weight: 600; margin-top: 4px; }
+.summary-card.overdue .value { color: var(--overdue); }
+.summary-card.green .value { color: var(--ledger-green); }
+
+/* ---------------- Controls ---------------- */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.controls input, .controls select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+#searchInput { flex: 1; min-width: 200px; }
+#statusFilter { min-width: 150px; }
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--ochre); color: #2A1B05; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-secondary { background: transparent; color: var(--ledger-green); border: 1px solid var(--ledger-green); }
+.btn-secondary:hover { background: rgba(30,68,56,0.06); }
+.icon-btn {
+  background: none; border: none; font-size: 1.4rem; line-height: 1;
+  cursor: pointer; color: var(--ink-soft); padding: 4px 8px;
+}
+
+/* ---------------- States ---------------- */
+.state-panel {
+  background: var(--paper-raised);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.state-error { border-color: var(--overdue); background: var(--overdue-soft); }
+.state-title { font-weight: 600; color: var(--ink); margin: 0 0 6px; font-size: 1.05rem; }
+.state-detail { margin: 0 0 14px; font-size: 0.9rem; }
+.spinner {
+  width: 30px; height: 30px; margin: 0 auto 14px;
+  border: 3px solid var(--line);
+  border-top-color: var(--ledger-green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------------- Table ---------------- */
+.table-wrap {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+table.ledger { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.ledger thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  background: #EDEBDF;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+table.ledger td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.ledger tbody tr:last-child td { border-bottom: none; }
+table.ledger tbody tr:hover { background: #F8F7F0; }
+th.num, td.num { text-align: right; }
+.member-name { font-weight: 600; }
+.member-id { font-size: 0.78rem; color: var(--ink-soft); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.badge-active { background: var(--ochre-soft); color: #7A5310; }
+.badge-overdue { background: var(--overdue-soft); color: var(--overdue); }
+.badge-closed { background: var(--closed-soft); color: var(--ledger-green-dark); }
+
+.row-edit-btn {
+  background: none; border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 10px; font-size: 0.8rem; cursor: pointer; color: var(--ink-soft);
+}
+.row-edit-btn:hover { border-color: var(--ledger-green); color: var(--ledger-green); }
+
+/* ---------------- Modal ---------------- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20,28,25,0.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 50;
+}
+.modal-backdrop[hidden] { display: none !important; }
+.modal {
+  background: var(--paper-raised);
+  border-radius: 14px;
+  width: 100%; max-width: 480px;
+  padding: 22px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+#recordForm label {
+  display: block; font-size: 0.85rem; font-weight: 500; color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+#recordForm input {
+  width: 100%; margin-top: 5px; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 8px;
+  font-family: inherit; font-size: 0.95rem; color: var(--ink);
+}
+#recordForm input:focus, .controls input:focus, .controls select:focus {
+  outline: 2px solid var(--ledger-green); outline-offset: 1px;
+}
+.field-row { display: flex; gap: 12px; }
+.field-row label { flex: 1; }
+.form-error {
+  background: var(--overdue-soft); color: var(--overdue);
+  padding: 9px 11px; border-radius: 8px; font-size: 0.85rem; margin: -4px 0 12px;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ledger-green-dark); color: #fff;
+  padding: 12px 20px; border-radius: 10px; font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 60;
+}
+.toast.error { background: var(--overdue); }
+
+/* ---------------- Mobile ---------------- */
+@media (max-width: 720px) {
+  table.ledger thead { display: none; }
+  table.ledger, table.ledger tbody, table.ledger tr, table.ledger td { display: block; width: 100%; }
+  table.ledger tr {
+    border-bottom: 8px solid var(--paper);
+    padding: 12px 14px;
+  }
+  table.ledger td {
+    border: none; padding: 4px 0; text-align: left !important;
+    display: flex; justify-content: space-between; gap: 10px;
+  }
+  table.ledger td::before {
+    content: attr(data-label);
+    font-size: 0.72rem; text-transform: uppercase; color: var(--ink-soft);
+    font-family: 'Inter', sans-serif; font-weight: 600;
+  }
+  td.actions-cell::before { content: ""; }
+  .field-row { flex-direction: column; gap: 0; }
+}

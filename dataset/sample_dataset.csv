@@ -1,0 +1,32 @@
+entry_id,member_id,member_name,loan_amount,repayment,due_date,note
+1,MEM-001,Kumar Selvam,25000,25000,2026-03-15,fully repaid on time
+2,MEM-002,Priya Raman,15000,9000,2026-06-10,partial repayment before due date - active
+3,MEM-003,Anitha Devi,40000,10000,2026-01-20,overdue - due date has passed
+4,MEM-004,Suresh Babu,10000,0,2026-08-01,no repayment yet - not yet due
+5,MEM-005,Lakshmi Narayan,30000,30000,2025-12-01,fully repaid
+6,MEM-006,Ravi Kumar,20000,5000,2025-05-10,AWKWARD CASE - unusually old due date, badly overdue
+7,MEM-007,Meena Sundari,18000,,2026-07-01,AWKWARD CASE - missing repayment value
+8,MEM-008,Karthik Raja,22000,22000,2026-02-14,fully repaid
+9,MEM-009,Deepa Priya,12000,4000,2026-01-05,overdue - partial repayment
+10,MEM-010,Anitha Devi,16000,16000,2026-04-01,AWKWARD CASE - duplicate member name (different member_id than entry 3)
+11,MEM-011,Vignesh Kumar,35000,17500,2026-09-20,not yet due - active
+12,MEM-012,Saranya M,9000,9000,2026-03-01,fully repaid
+13,MEM-013,Gopal Krishnan,27000,0,2026-07-30,not yet due
+14,MEM-014,Bhuvaneshwari S,21000,6000,2025-11-15,overdue
+15,MEM-015,Elango Raj,13000,13000,2026-05-01,fully repaid
+16,MEM-016,Kavitha Ramesh,17000,8500,2026-07-20,active - near due date
+17,MEM-017,Manikandan T,24000,4000,2026-02-28,overdue
+18,MEM-018,Radha Krishnan,19000,19000,2026-06-01,fully repaid
+19,MEM-019,Senthil Kumar,31000,10000,2026-10-05,not yet due
+20,MEM-020,Yamuna Devi,14000,3500,2026-01-10,overdue - long pending
+
+field_documentation:
+entry_id       - integer, auto-generated primary key, uniquely identifies one loan repayment record
+member_id      - text, unique code assigned to a member (format MEM-xxx); a member may take more than one loan over time, so member_id is not required to be unique across entries
+member_name    - text, full name of the borrowing member; names are not guaranteed unique (see entry 10)
+loan_amount    - decimal, original amount sanctioned for the loan, must be greater than 0
+repayment      - decimal, cumulative amount repaid so far against the loan, must be 0 or greater and cannot exceed loan_amount; if left blank in source records it is treated as 0 (no payment made yet) - see entry 7
+due_date       - date (YYYY-MM-DD), the date by which the loan is expected to be fully repaid
+balance        - DERIVED, not stored as raw input: loan_amount - repayment, floored at 0
+days_overdue   - DERIVED: if balance > 0 and today is after due_date, the number of days between due_date and today; otherwise 0
+status         - DERIVED: "Closed" if balance is 0, else "Overdue" if days_overdue > 0, else "Active"
