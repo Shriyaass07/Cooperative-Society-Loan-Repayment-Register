@@ -166,3 +166,9 @@ Using the seeded dataset:
         ├── style.css              # responsive, mobile-first styling
         └── app.js                 # fetch calls, search/filter, states (Task 2, 4)
 ```
+
+
+## Demo video
+LINK HERE[https://drive.google.com/file/d/1cbc0vE0cT0Hf-VlmgxotddAbTsDTy4Oq/view?usp=sharing]
+## Demo Screenshorts:
+  refer it in repo
